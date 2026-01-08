@@ -1,0 +1,46 @@
+{
+    "name": "Linear Todoist Sync",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/linear-todoist-sync",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "22"
+        },
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "bmewburn.vscode-intelephense-client",
+                "shufo.vscode-blade-formatter",
+                "onecentlin.laravel-blade",
+                "open-southeners.laravel-pint",
+                "heybourn.headwind",
+                "bradlc.vscode-tailwindcss",
+                "Vue.volar",
+                "anthropic.claude-code"
+            ],
+            "settings": {
+                "php.validate.executablePath": "/usr/local/bin/php",
+                "editor.formatOnSave": true,
+                "[php]": {
+                    "editor.defaultFormatter": "open-southeners.laravel-pint"
+                }
+            }
+        }
+    },
+    "forwardPorts": [8000, 5173],
+    "portsAttributes": {
+        "8000": {
+            "label": "Laravel App",
+            "onAutoForward": "notify"
+        },
+        "5173": {
+            "label": "Vite Dev Server",
+            "onAutoForward": "silent"
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+    "remoteUser": "vscode"
+}
